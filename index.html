@@ -16,6 +16,7 @@
         :root {
             --primary: #0a9396; --primary-light: #06b6d4; --primary-dark: #0a2a3d;
             --secondary: #10b981; --accent: #f59e0b;
+            --gold: #d4af37;
             --text-dark: #1a1a1a; --text-light: #666;
             --bg-light: #f8f9fa; --glass-bg: rgba(255, 255, 255, 0.1);
             --glass-border: rgba(255, 255, 255, 0.2);
@@ -53,20 +54,13 @@
         .btn-glass { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); color: white; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
         .btn-glass:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-3px); }
 
-        /* --- HERO CON FOTO --- */
+        /* HERO */
         .hero { 
-            /* Foto de Atleta/Medicina Deportiva */
             background: linear-gradient(135deg, rgba(10, 42, 61, 0.9) 0%, rgba(10, 147, 150, 0.8) 100%), 
                         url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Efecto Parallax */
-            color: white; 
-            padding: 140px 20px 160px; 
-            position: relative; 
-            overflow: hidden; 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: white; padding: 140px 20px 160px; position: relative; overflow: hidden; 
         }
-        
         .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; animation: fadeInUp 1s ease; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         .hero-badge { display: inline-block; background: rgba(6, 182, 212, 0.2); backdrop-filter: blur(10px); padding: 10px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; margin-bottom: 25px; border: 1px solid rgba(6, 182, 212, 0.3); animation: pulse 2s ease-in-out infinite; }
@@ -77,7 +71,7 @@
         .hero p { font-size: 1.25rem; opacity: 0.95; max-width: 650px; margin-bottom: 40px; line-height: 1.8; font-weight: 400; text-shadow: 0 1px 5px rgba(0,0,0,0.2); }
         .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
 
-        /* Stats */
+        /* STATS */
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: -80px auto 80px; padding: 0 20px; position: relative; z-index: 10; }
         .stat-item { background: white; padding: 40px 30px; border-radius: 25px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; position: relative; overflow: hidden; }
         .stat-item:hover { transform: translateY(-15px); box-shadow: 0 30px 70px rgba(10, 147, 150, 0.2); }
@@ -86,7 +80,67 @@
         .stat-item h3 { font-size: 3.5rem; background: linear-gradient(135deg, var(--primary), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; font-weight: 900; }
         .stat-item p { color: var(--text-light); font-weight: 600; font-size: 1.1rem; }
 
-        /* Services */
+        /* --- DIPLOMAS (FORMACIÓN) --- */
+        .diploma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adaptable 3-4 columnas */
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .diploma-frame {
+            position: relative;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            /* Marco estilo título */
+            box-shadow: 
+                0 0 0 1px #e5e5e5, 
+                0 0 0 8px #ffffff, 
+                0 0 0 9px var(--gold), 
+                0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer; /* Mano al pasar el mouse */
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .diploma-frame:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 
+                0 0 0 8px #ffffff,
+                0 0 0 10px var(--primary), /* Borde azul al hover */
+                0 25px 50px rgba(0,0,0,0.25);
+            z-index: 5;
+        }
+
+        .diploma-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 1px solid #f0f0f0;
+        }
+
+        .diploma-caption {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: rgba(10, 42, 61, 0.95);
+            color: #d4af37; /* Texto dorado */
+            text-align: center;
+            padding: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .diploma-frame:hover .diploma-caption {
+            transform: translateY(0);
+        }
+
+        /* Services & Sections */
         .services { padding: 100px 20px; background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%); }
         .section-header { text-align: center; margin-bottom: 70px; animation: fadeInUp 0.8s ease; }
         .section-badge { display: inline-block; background: linear-gradient(135deg, #e0f2fe, #dbeafe); color: var(--primary); padding: 10px 24px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
@@ -96,19 +150,11 @@
         .service-card { background: white; padding: 45px 35px; border-radius: 30px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(10, 147, 150, 0.08); position: relative; overflow: hidden; cursor: pointer; }
         .service-card:hover { transform: translateY(-12px); box-shadow: 0 20px 60px rgba(10, 147, 150, 0.15); border-color: var(--primary); }
         .service-icon { width: 85px; height: 85px; background: linear-gradient(135deg, #e0f2fe, #cffafe); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 28px; transition: all 0.3s ease; }
-        .service-icon .material-icons { font-size: 40px; color: var(--primary); transition: color 0.3s ease; }
+        .service-icon .material-icons { font-size: 40px; color: var(--primary); }
         .service-card h3 { font-size: 1.6rem; margin-bottom: 18px; color: var(--primary-dark); font-weight: 700; }
         .service-card p { color: var(--text-light); line-height: 1.8; margin-bottom: 25px; font-size: 1.05rem; }
         .service-link { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: gap 0.3s ease; font-size: 1rem; }
         .service-link:hover { gap: 15px; }
-
-        /* Features */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 60px auto 0; }
-        .feature-item { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; display: flex; align-items: flex-start; gap: 18px; border: 1px solid rgba(10, 147, 150, 0.1); transition: all 0.3s ease; }
-        .feature-item:hover { background: rgba(255, 255, 255, 0.9); transform: translateX(10px); border-color: var(--primary); }
-        .feature-item .material-icons { color: var(--primary); font-size: 32px; padding: 10px; background: linear-gradient(135deg, #e0f2fe, #cffafe); border-radius: 12px; }
-        .feature-item div h4 { font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; color: var(--primary-dark); }
-        .feature-item div p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
 
         /* Testimonials */
         .testimonials { padding: 100px 20px; background: linear-gradient(135deg, #f8f9fa 0%, #e0f2fe 100%); }
@@ -118,133 +164,69 @@
         .testimonial-header { display: flex; align-items: center; gap: 18px; margin-bottom: 25px; position: relative; z-index: 1; }
         .testimonial-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(10, 147, 150, 0.3); }
         .testimonial-info h4 { font-size: 1.2rem; margin-bottom: 5px; font-weight: 700; color: var(--primary-dark); }
-        .testimonial-info p { color: var(--text-light); font-size: 0.95rem; font-weight: 600; }
         .stars { color: #fbbf24; margin-bottom: 18px; font-size: 1.2rem; position: relative; z-index: 1; }
-        .testimonial-card blockquote { color: var(--text-light); font-style: italic; line-height: 1.8; font-size: 1.05rem; position: relative; z-index: 1; }
 
-        /* --- BLOG SECTION CON FOTO DE FONDO --- */
+        /* Blog Section */
         .blog { 
             padding: 100px 20px; 
-            /* Foto de fondo Gimnasio/Entrenamiento */
             background: linear-gradient(135deg, rgba(10, 42, 61, 0.95) 0%, rgba(10, 147, 150, 0.95) 100%),
                         url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-attachment: fixed;
-            color: white; 
-            position: relative; 
-            overflow: hidden; 
+            background-size: cover; background-attachment: fixed; color: white; position: relative; overflow: hidden; 
         }
         .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto; }
         .blog-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); border-radius: 25px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.4s ease; cursor: pointer; display: flex; flex-direction: column; }
         .blog-card:hover { transform: translateY(-12px); background: rgba(255, 255, 255, 0.12); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
         .blog-image { height: 220px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-        .blog-image::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%); }
         .blog-badge { position: absolute; top: 20px; left: 20px; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; z-index: 1; color: white;}
         .blog-content { padding: 30px; display: flex; flex-direction: column; flex-grow: 1;}
-        .blog-meta { display: flex; gap: 20px; font-size: 0.9rem; opacity: 0.8; margin-bottom: 18px; }
         .blog-card h3 { font-size: 1.5rem; margin-bottom: 15px; line-height: 1.4; font-weight: 700; }
-        .blog-card p { opacity: 0.85; line-height: 1.8; margin-bottom: 25px; }
         .blog-author { display: flex; align-items: center; gap: 15px; padding-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: auto; }
         .author-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
 
         /* Newsletter & Contact */
-        .newsletter { padding: 70px 40px; background: linear-gradient(135deg, rgba(15, 74, 94, 0.9) 0%, rgba(10, 147, 150, 0.9) 100%); backdrop-filter: blur(20px); margin: 60px 20px; border-radius: 35px; max-width: 1200px; margin-left: auto; margin-right: auto; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); }
-        .newsletter-content { text-align: center; color: white; }
-        .newsletter-badge { display: inline-block; background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px); padding: 10px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; margin-bottom: 25px; border: 1px solid rgba(255, 255, 255, 0.3); }
-        .newsletter h2 { font-size: 2.8rem; margin-bottom: 18px; font-weight: 900; }
-        .newsletter p { opacity: 0.95; margin-bottom: 35px; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem; }
+        .newsletter { padding: 70px 40px; background: linear-gradient(135deg, rgba(15, 74, 94, 0.9) 0%, rgba(10, 147, 150, 0.9) 100%); backdrop-filter: blur(20px); margin: 60px 20px; border-radius: 35px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .newsletter h2 { font-size: 2.8rem; margin-bottom: 18px; font-weight: 900; color: white; text-align: center; }
         .newsletter-form { display: flex; gap: 15px; max-width: 550px; margin: 0 auto; }
-        .newsletter-form input { flex: 1; padding: 18px 28px; border-radius: 50px; border: 2px solid rgba(255, 255, 255, 0.2); font-size: 1rem; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); color: white; transition: all 0.3s ease; }
-        .newsletter-form input:focus { outline: none; border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.2); }
-        .newsletter-form button { padding: 18px 40px; }
+        .newsletter-form input { flex: 1; padding: 18px 28px; border-radius: 50px; border: 2px solid rgba(255, 255, 255, 0.2); font-size: 1rem; background: rgba(255, 255, 255, 0.15); color: white; }
         
         .contact { padding: 100px 20px; background: linear-gradient(135deg, #f8f9fa 0%, #e0f2fe 100%); }
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto; }
         .contact-form { background: white; padding: 55px; border-radius: 35px; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.1); border: 1px solid rgba(10, 147, 150, 0.1); }
-        .contact-form h2 { font-size: 2.5rem; margin-bottom: 12px; color: var(--primary-dark); font-weight: 900; }
-        .contact-form > p { color: var(--text-light); margin-bottom: 40px; font-size: 1.05rem; }
-        .form-group { margin-bottom: 28px; }
-        .form-group label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--primary-dark); font-size: 0.95rem; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 16px 22px; border: 2px solid #e5e7eb; border-radius: 15px; font-size: 1rem; font-family: inherit; transition: all 0.3s ease; background: #fafafa; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(10, 147, 150, 0.1); }
-        .form-group textarea { resize: vertical; min-height: 130px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        
         .contact-info { background: linear-gradient(135deg, #0a2a3d 0%, #0f4a5e 100%); color: white; padding: 55px; border-radius: 35px; position: relative; overflow: hidden; }
-        .contact-info::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%); }
-        .contact-info h3 { font-size: 2.2rem; margin-bottom: 18px; font-weight: 900; position: relative; z-index: 1; }
-        .contact-info > p { opacity: 0.9; margin-bottom: 45px; position: relative; z-index: 1; font-size: 1.05rem; }
-        .info-item { display: flex; gap: 22px; margin-bottom: 38px; position: relative; z-index: 1; }
-        .info-icon { width: 55px; height: 55px; background: rgba(6, 182, 212, 0.2); backdrop-filter: blur(10px); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(6, 182, 212, 0.3); }
-        .info-icon .material-icons { color: #06b6d4; font-size: 28px; }
-        .info-item h4 { margin-bottom: 10px; font-size: 1.15rem; font-weight: 700; }
-        .info-item p { opacity: 0.85; line-height: 1.7; }
-        .info-item a { color: #06b6d4; text-decoration: none; display: block; margin-top: 10px; font-weight: 700; transition: color 0.3s ease; }
-        .info-item a:hover { color: #0ea5e9; }
-        .map-placeholder { width: 100%; height: 220px; background: rgba(6, 182, 212, 0.15); backdrop-filter: blur(10px); border-radius: 20px; margin-top: 35px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(6, 182, 212, 0.4); position: relative; z-index: 1; transition: all 0.3s ease; cursor: pointer; }
-        .map-placeholder:hover { background: rgba(6, 182, 212, 0.25); border-color: rgba(6, 182, 212, 0.6); }
+        .form-group { margin-bottom: 28px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 16px 22px; border: 2px solid #e5e7eb; border-radius: 15px; font-size: 1rem; background: #fafafa; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
 
-        /* CTA Section (Bottom) */
-        .cta-section {
-            /* Foto de fondo Gente Activa */
-            background: linear-gradient(135deg, rgba(10, 42, 61, 0.9) 0%, rgba(10, 147, 150, 0.9) 100%),
-                        url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            padding: 90px 20px; text-align: center; color: white; position: relative; overflow: hidden;
-        }
+        /* CTA */
+        .cta-section { background: linear-gradient(135deg, rgba(10, 42, 61, 0.9) 0%, rgba(10, 147, 150, 0.9) 100%), url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1920&q=80'); background-size: cover; padding: 90px 20px; text-align: center; color: white; position: relative; overflow: hidden; }
 
-        /* Footer & Extras */
+        /* Footer */
         .insurance { display: flex; gap: 40px; justify-content: center; align-items: center; padding: 70px 20px; background: white; flex-wrap: wrap; }
-        .insurance-item { display: flex; align-items: center; gap: 12px; color: #999; font-weight: 700; padding: 15px 25px; border-radius: 15px; background: #f8f9fa; transition: all 0.3s ease; cursor: pointer; }
-        .insurance-item:hover { color: var(--primary); background: #e0f2fe; transform: translateY(-5px); }
-        .insurance-item .material-icons { font-size: 32px; }
-        footer { background: linear-gradient(135deg, #0a2a3d 0%, #0f4a5e 100%); color: white; padding: 90px 20px 35px; position: relative; overflow: hidden; }
-        footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%); }
-        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 60px; position: relative; z-index: 1; }
-        .footer-about h3 { font-size: 1.6rem; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-weight: 900; }
-        .footer-about p { opacity: 0.85; line-height: 1.9; margin-bottom: 30px; font-size: 1.05rem; }
-        .social-links { display: flex; gap: 18px; }
-        .social-link { width: 50px; height: 50px; background: rgba(6, 182, 212, 0.2); backdrop-filter: blur(10px); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #06b6d4; transition: all 0.3s ease; border: 1px solid rgba(6, 182, 212, 0.3); }
-        .social-link:hover { background: #06b6d4; color: white; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3); }
-        .footer-section h4 { margin-bottom: 28px; font-size: 1.25rem; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 18px; }
-        .footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.3s ease; display: inline-block; }
-        .footer-links a:hover { color: #06b6d4; transform: translateX(5px); }
-        .footer-bottom { text-align: center; padding-top: 35px; border-top: 1px solid rgba(255, 255, 255, 0.15); opacity: 0.7; position: relative; z-index: 1; }
-        .scroll-top { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(10, 147, 150, 0.3); z-index: 999; }
-        .scroll-top.show { opacity: 1; visibility: visible; }
-        .scroll-top:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(10, 147, 150, 0.4); }
+        footer { background: linear-gradient(135deg, #0a2a3d 0%, #0f4a5e 100%); color: white; padding: 90px 20px 35px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 60px; }
+        .social-link { width: 50px; height: 50px; background: rgba(6, 182, 212, 0.2); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #06b6d4; transition: all 0.3s ease; }
+        .footer-bottom { text-align: center; padding-top: 35px; border-top: 1px solid rgba(255, 255, 255, 0.15); opacity: 0.7; }
+        
         .loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0a2a3d, #0a9396); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s ease; }
         .loading.hide { opacity: 0; pointer-events: none; }
         .spinner { width: 60px; height: 60px; border: 4px solid rgba(255, 255, 255, 0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* Modal y Alertas */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 42, 61, 0.95); z-index: 10000; display: none; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
-        .modal-overlay.show { display: flex; opacity: 1; }
-        .modal-content { background: white; width: 100%; max-width: 800px; max-height: 90vh; border-radius: 20px; padding: 40px; overflow-y: auto; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
-        .close-modal-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-light); transition: color 0.3s; }
-        .close-modal-btn:hover { color: var(--primary); }
-        #modal-body h1 { color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
-        #modal-body img { max-width: 100%; border-radius: 15px; margin: 20px 0; }
-        #modal-body p { margin-bottom: 15px; font-size: 1.1rem; color: var(--text-light); }
-        #form-status { margin-top: 15px; padding: 15px; border-radius: 10px; font-weight: 600; text-align: center; display: none; }
         
-        @media (max-width: 968px) { .nav-links { display: none; } .hero h1 { font-size: 2.8rem; } .footer-content { grid-template-columns: 1fr 1fr; } .form-row { grid-template-columns: 1fr; } .section-header h2 { font-size: 2.5rem; } .contact-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 640px) { .hero h1 { font-size: 2.2rem; } .section-header h2 { font-size: 2rem; } .hero-buttons { flex-direction: column; } .hero-buttons .btn { width: 100%; text-align: center; justify-content: center; } .footer-content { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .stats { margin: -40px auto 60px; } .stat-item h3 { font-size: 2.8rem; } }
+        /* Modal & ScrollTop */
+        .scroll-top { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; opacity: 0; visibility: hidden; z-index: 999; }
+        .scroll-top.show { opacity: 1; visibility: visible; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 42, 61, 0.98); z-index: 10000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: white; width: 100%; max-width: 800px; max-height: 90vh; border-radius: 20px; padding: 40px; overflow-y: auto; position: relative; }
+        .close-modal-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        #form-status { margin-top: 15px; padding: 15px; border-radius: 10px; font-weight: 600; text-align: center; display: none; }
+
+        @media (max-width: 968px) { .nav-links { display: none; } .hero h1 { font-size: 2.8rem; } .footer-content, .contact-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <div class="loading" id="loading">
-        <div class="spinner"></div>
-    </div>
-
-    <div class="scroll-top" id="scrollTop">
-        <span class="material-icons">keyboard_arrow_up</span>
-    </div>
+    <div class="loading" id="loading"><div class="spinner"></div></div>
+    <div class="scroll-top" id="scrollTop"><span class="material-icons">keyboard_arrow_up</span></div>
 
     <div id="article-modal" class="modal-overlay">
         <div class="modal-content">
@@ -262,14 +244,12 @@
             <ul class="nav-links">
                 <li><a href="#inicio" onclick="scrollToSection('inicio')" class="active">Inicio</a></li>
                 <li><a href="#servicios" onclick="scrollToSection('servicios')">Servicios</a></li>
-                <li><a href="#nutricion" onclick="scrollToSection('deportologia')">Nutrición</a></li>
-                <li><a href="#deportologia" onclick="scrollToSection('deportologia')">Deportología</a></li>
+                <li><a href="#formacion" onclick="scrollToSection('formacion')">Formación</a></li>
                 <li><a href="#blog" onclick="scrollToSection('blog')">Blog</a></li>
                 <li><a href="#contacto" onclick="scrollToSection('contacto')">Contacto</a></li>
             </ul>
             <a href="#contacto" onclick="scrollToSection('contacto')" class="btn btn-primary">
-                Pedir Cita
-                <span class="material-icons" style="font-size: 18px;">event</span>
+                Pedir Cita <span class="material-icons" style="font-size: 18px;">event</span>
             </a>
         </nav>
     </header>
@@ -277,245 +257,109 @@
     <section class="hero" id="inicio">
         <div class="hero-content">
             <div class="hero-badge">🏃‍♂️ MEDICINA DEPORTIVA & NUTRICIÓN</div>
-            <h1>
-                Potencia tu <span class="highlight">Rendimiento</span>,<br>
-                Cuida tu Salud
-            </h1>
+            <h1>Potencia tu <span class="highlight">Rendimiento</span>,<br>Cuida tu Salud</h1>
             <p>Medicina de alta precisión para atletas y personas activas. Alcanza tus objetivos con un enfoque científico y personalizado.</p>
             <div class="hero-buttons">
                 <a href="#servicios" onclick="scrollToSection('servicios')" class="btn btn-primary">
-                    Conoce mis Servicios
-                    <span class="material-icons" style="font-size: 18px;">arrow_forward</span>
+                    Conoce mis Servicios <span class="material-icons" style="font-size: 18px;">arrow_forward</span>
                 </a>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="btn btn-glass">
-                    Ver Trayectoria
-                    <span class="material-icons" style="font-size: 18px;">person</span>
+                <a href="#formacion" onclick="scrollToSection('formacion')" class="btn btn-glass">
+                    Formación <span class="material-icons" style="font-size: 18px;">school</span>
                 </a>
             </div>
         </div>
     </section>
 
     <div class="stats">
-        <div class="stat-item">
-            <div class="stat-icon">
-                <span class="material-icons">emoji_events</span>
-            </div>
-            <h3>10+</h3>
-            <p>Años de Experiencia</p>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">
-                <span class="material-icons">group</span>
-            </div>
-            <h3>2K+</h3>
-            <p>Pacientes Atendidos</p>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">
-                <span class="material-icons">science</span>
-            </div>
-            <h3>50+</h3>
-            <p>Equipos Asesorados</p>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">
-                <span class="material-icons">verified</span>
-            </div>
-            <h3>100%</h3>
-            <p>Compromiso</p>
-        </div>
+        <div class="stat-item"><div class="stat-icon"><span class="material-icons">emoji_events</span></div><h3>10+</h3><p>Años de Experiencia</p></div>
+        <div class="stat-item"><div class="stat-icon"><span class="material-icons">group</span></div><h3>2K+</h3><p>Pacientes Atendidos</p></div>
+        <div class="stat-item"><div class="stat-icon"><span class="material-icons">science</span></div><h3>50+</h3><p>Equipos Asesorados</p></div>
+        <div class="stat-item"><div class="stat-icon"><span class="material-icons">verified</span></div><h3>100%</h3><p>Compromiso</p></div>
     </div>
+
+    <section id="formacion" class="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706;">🎓 TRAYECTORIA ACADÉMICA</div>
+                <h2>Mis Credenciales</h2>
+                <p>Formación continua en las mejores instituciones para ofrecerte la mejor atención.</p>
+            </div>
+
+            <div class="diploma-grid">
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1589330694653-4a8b656ebaca?auto=format&fit=crop&w=800', 'Título de Medicina General')">
+                    <img src="https://images.unsplash.com/photo-1589330694653-4a8b656ebaca?auto=format&fit=crop&w=400" class="diploma-img" alt="Medicina">
+                    <div class="diploma-caption">Medicina General</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1576091160550-2187d6b36706?auto=format&fit=crop&w=800', 'Especialidad en Deportología')">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2187d6b36706?auto=format&fit=crop&w=400" class="diploma-img" alt="Deportología">
+                    <div class="diploma-caption">Especialidad Deportiva</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800', 'Máster en Nutrición Clínica')">
+                    <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=400" class="diploma-img" alt="Nutrición">
+                    <div class="diploma-caption">Máster Nutrición</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800', 'Certificación FIFA Medical')">
+                    <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=400" class="diploma-img" alt="FIFA">
+                    <div class="diploma-caption">Certificación FIFA</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://plus.unsplash.com/premium_photo-1661281397737-9b5d75b52beb?auto=format&fit=crop&w=800', 'Congreso Internacional de Salud')">
+                    <img src="https://plus.unsplash.com/premium_photo-1661281397737-9b5d75b52beb?auto=format&fit=crop&w=400" class="diploma-img" alt="Congreso">
+                    <div class="diploma-caption">Congreso Internacional</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800', 'Rehabilitación Avanzada')">
+                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400" class="diploma-img" alt="Rehabilitación">
+                    <div class="diploma-caption">Rehabilitación</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800', 'Biomecánica Aplicada')">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400" class="diploma-img" alt="Biomecánica">
+                    <div class="diploma-caption">Biomecánica</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1516574187841-693083f69802?auto=format&fit=crop&w=800', 'Fisiología del Ejercicio')">
+                    <img src="https://images.unsplash.com/photo-1516574187841-693083f69802?auto=format&fit=crop&w=400" class="diploma-img" alt="Fisiología">
+                    <div class="diploma-caption">Fisiología</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=800', 'Psicología Deportiva')">
+                    <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=400" class="diploma-img" alt="Psicología">
+                    <div class="diploma-caption">Psicología</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800', 'Alto Rendimiento Deportivo')">
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400" class="diploma-img" alt="Alto Rendimiento">
+                    <div class="diploma-caption">Alto Rendimiento</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800', 'Urgencias Deportivas')">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=400" class="diploma-img" alt="Urgencias">
+                    <div class="diploma-caption">Urgencias</div>
+                </div>
+                <div class="diploma-frame" onclick="openImage('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800', 'Investigación Científica')">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=400" class="diploma-img" alt="Investigación">
+                    <div class="diploma-caption">Investigación</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section class="services" id="servicios">
         <div class="section-header">
             <div class="section-badge">LO QUE OFREZCO</div>
             <h2>Servicios Especializados</h2>
-            <p>Soluciones integrales diseñadas para maximizar tu bienestar físico y potenciar tus resultados deportivos.</p>
+            <p>Soluciones integrales diseñadas para maximizar tu bienestar físico.</p>
         </div>
-
         <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">directions_run</span>
-                </div>
-                <h3>Deportología</h3>
-                <p>Evaluación médica completa, pruebas de esfuerzo y prevención de lesiones para optimizar el rendimiento deportivo seguro.</p>
-                <a href="#deportologia" onclick="scrollToSection('deportologia')" class="service-link">
-                    Saber más 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">restaurant</span>
-                </div>
-                <h3>Nutrición Clínica</h3>
-                <p>Planes de alimentación personalizados basados en tu composición corporal y gasto energético específico.</p>
-                <a href="#deportologia" onclick="scrollToSection('deportologia')" class="service-link">
-                    Saber más 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">healing</span>
-                </div>
-                <h3>Rehabilitación</h3>
-                <p>Recuperación efectiva de lesiones deportivas mediante terapia física avanzada y readaptación al campo de juego.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Saber más 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-item">
-                <span class="material-icons">verified_user</span>
-                <div>
-                    <h4>Certificado Internacionalmente</h4>
-                    <p>Formación en instituciones de prestigio</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <span class="material-icons">science</span>
-                <div>
-                    <h4>Nutrición Personalizada</h4>
-                    <p>Estrategias basadas en evidencia científica</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <span class="material-icons">psychology</span>
-                <div>
-                    <h4>Atención Integral</h4>
-                    <p>Enfoque holístico para tu salud</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <span class="material-icons">sports</span>
-                <div>
-                    <h4>Tecnología de Vanguardia</h4>
-                    <p>Equipamiento de última generación</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="services" id="deportologia" style="background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);">
-        <div class="section-header">
-            <div class="section-badge">💪 POTENCIA TU SALUD</div>
-            <h2>Servicios de Alto Nivel</h2>
-            <p>Un enfoque integral que combina la medicina deportiva basada en evidencia con estrategias nutricionales personalizadas.</p>
-        </div>
-
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">fitness_center</span>
-                </div>
-                <h3>Planes de Entrenamiento</h3>
-                <p>Periodización científica del entrenamiento para fuerza, hipertrofia o resistencia, adaptada a tu calendario competitivo.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Consultar 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">lunch_dining</span>
-                </div>
-                <h3>Nutrición Personalizada</h3>
-                <p>Estrategias dietéticas precisas basadas en tu tasa metabólica basal y gasto energético diario.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Consultar 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">self_improvement</span>
-                </div>
-                <h3>Asesoramiento Deportivo</h3>
-                <p>Prevención de lesiones, protocolos de recuperación post-entreno y optimización del sueño.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Consultar 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">assessment</span>
-                </div>
-                <h3>Análisis Corporal</h3>
-                <p>Evaluación antropométrica completa utilizando tecnología de bioimpedancia y pliegues cutáneos.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Agendar 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-icons">medical_services</span>
-                </div>
-                <h3>Chequeo Médico Deportivo</h3>
-                <p>Examen completo con electrocardiograma y espirometría para garantizar tu seguridad antes de entrenar.</p>
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="service-link">
-                    Agendar Chequeo 
-                    <span class="material-icons">arrow_forward</span>
-                </a>
-            </div>
+            <div class="service-card"><div class="service-icon"><span class="material-icons">directions_run</span></div><h3>Deportología</h3><p>Evaluación médica completa.</p></div>
+            <div class="service-card"><div class="service-icon"><span class="material-icons">restaurant</span></div><h3>Nutrición Clínica</h3><p>Planes de alimentación personalizados.</p></div>
+            <div class="service-card"><div class="service-icon"><span class="material-icons">healing</span></div><h3>Rehabilitación</h3><p>Recuperación efectiva de lesiones.</p></div>
         </div>
     </section>
 
     <section class="testimonials">
         <div class="section-header">
-            <div class="section-badge">💬 HISTORIAS DE ÉXITO</div>
+            <div class="section-badge">💬 HISTORIAS</div>
             <h2>Lo que dicen mis pacientes</h2>
-            <p>Testimonios reales de personas que han transformado su salud y rendimiento.</p>
         </div>
-
         <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <div class="testimonial-avatar">AG</div>
-                    <div class="testimonial-info">
-                        <h4>Ana García</h4>
-                        <p>Maratonista</p>
-                    </div>
-                </div>
-                <div class="stars">★★★★★</div>
-                <blockquote>"Gracias al Dr. Especialista, mejoré mi tiempo en el maratón significativamente. Su enfoque en la nutrición fue la clave que me faltaba."</blockquote>
-            </div>
-
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <div class="testimonial-avatar">CL</div>
-                    <div class="testimonial-info">
-                        <h4>Carlos López</h4>
-                        <p>Crossfit Athlete</p>
-                    </div>
-                </div>
-                <div class="stars">★★★★★</div>
-                <blockquote>"La dieta personalizada cambió mi vida y mi energía diaria. Ya no siento fatiga a mitad del entrenamiento. Totalmente recomendado."</blockquote>
-            </div>
-
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <div class="testimonial-avatar">MR</div>
-                    <div class="testimonial-info">
-                        <h4>María Rodríguez</h4>
-                        <p>Tenista</p>
-                    </div>
-                </div>
-                <div class="stars">★★★★★</div>
-                <blockquote>"Excelente profesional, trato humano y resultados reales. Me ayudó a recuperarme de una lesión de hombro en tiempo récord."</blockquote>
-            </div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><blockquote>"Excelente profesional, trato humano y resultados reales."</blockquote></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><blockquote>"Me ayudó a recuperarme de una lesión en tiempo récord."</blockquote></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><blockquote>"La dieta personalizada cambió mi vida y mi energía."</blockquote></div>
         </div>
     </section>
 
@@ -523,9 +367,8 @@
         <div class="section-header" style="color: white;">
             <div class="section-badge" style="background: rgba(255,255,255,0.25); color: white;">📚 BLOG</div>
             <h2 style="color: white;">Artículos Recientes</h2>
-            <p style="color: rgba(255,255,255,0.95);">Descubre cómo optimizar tu salud y entrenamiento basándote en la última evidencia científica.</p>
+            <p style="color: rgba(255,255,255,0.95);">Descubre cómo optimizar tu salud.</p>
         </div>
-
         <div id="blog-list" class="blog-grid">
             <div class="blog-card" style="text-align:center; padding: 40px; cursor: default;">
                 <div class="spinner" style="margin: 0 auto;"></div>
@@ -536,15 +379,11 @@
 
     <section class="newsletter">
         <div class="newsletter-content">
-            <div class="newsletter-badge">📧 NEWSLETTER SEMANAL</div>
-            <h2>Únete a la comunidad de alto rendimiento</h2>
-            <p>Recibe cada lunes consejos exclusivos, análisis de nuevos estudios y guías prácticas directamente en tu bandeja.</p>
+            <div class="newsletter-badge">📧 NEWSLETTER</div>
+            <h2>Únete a la comunidad</h2>
             <form class="newsletter-form" onsubmit="submitNewsletter(event)">
                 <input type="email" placeholder="tu@correo.com" required id="newsletterEmail">
-                <button type="submit" class="btn btn-primary">
-                    Suscribirme
-                    <span class="material-icons" style="font-size: 18px;">send</span>
-                </button>
+                <button type="submit" class="btn btn-primary">Suscribirme</button>
             </form>
         </div>
     </section>
@@ -553,16 +392,8 @@
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 30% 50%, rgba(6, 182, 212, 0.2) 0%, transparent 50%);"></div>
         <div class="container" style="max-width: 900px; position: relative; z-index: 1;">
             <h2 style="font-size: 3rem; margin-bottom: 25px; font-weight: 900;">¿Listo para transformar tu salud?</h2>
-            <p style="font-size: 1.25rem; opacity: 0.95; margin-bottom: 40px; line-height: 1.8;">Agenda tu primera consulta hoy y demos el primer paso hacia tu mejor versión deportiva y nutricional.</p>
             <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="#contacto" onclick="scrollToSection('contacto')" class="btn btn-primary" style="padding: 18px 45px;">
-                    Reservar Cita Ahora
-                    <span class="material-icons" style="font-size: 20px;">calendar_today</span>
-                </a>
-                <a href="https://wa.me/593999999999" target="_blank" class="btn btn-glass" style="padding: 18px 45px;">
-                    Contactar por WhatsApp
-                    <span class="material-icons" style="font-size: 20px;">chat</span>
-                </a>
+                <a href="#contacto" onclick="scrollToSection('contacto')" class="btn btn-primary">Reservar Cita Ahora</a>
             </div>
         </div>
     </section>
@@ -571,394 +402,105 @@
         <div class="contact-grid">
             <div class="contact-form">
                 <h2>Escríbenos</h2>
-                <p>Cuéntanos tus objetivos o agenda una consulta presencial.</p>
-
                 <form id="contactForm" action="https://formspree.io/f/xgoweoqp" method="POST">
-                    <div class="form-group">
-                        <label>Nombre Completo</label>
-                        <input type="text" name="name" placeholder="Nombre y Apellidos" required id="contactName">
-                    </div>
-
+                    <div class="form-group"><input type="text" name="name" placeholder="Nombre" required></div>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label>Correo Electrónico</label>
-                            <input type="email" name="email" placeholder="tu@email.com" required id="contactEmail">
-                        </div>
-                        <div class="form-group">
-                            <label>Teléfono</label>
-                            <input type="tel" name="phone" placeholder="+593 999 999 999" required id="contactPhone">
-                        </div>
+                        <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+                        <div class="form-group"><input type="tel" name="phone" placeholder="Teléfono" required></div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Motivo de Consulta</label>
-                        <select name="subject" required id="contactReason">
-                            <option value="">Selecciona una opción</option>
-                            <option value="Nutrición">Nutrición Deportiva</option>
-                            <option value="Medicina">Medicina Deportiva</option>
-                            <option value="Rehabilitación">Rehabilitación</option>
-                            <option value="Chequeo">Chequeo Médico</option>
-                            <option value="Otro">Otro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Mensaje</label>
-                        <textarea name="message" placeholder="Describe brevemente tu consulta..." required id="contactMessage"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px; font-size: 1.05rem;">
-                        Enviar Consulta 
-                        <span class="material-icons" style="vertical-align: middle; font-size: 20px;">send</span>
-                    </button>
+                    <div class="form-group"><textarea name="message" placeholder="Mensaje..." required></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
                     <div id="form-status"></div>
                 </form>
             </div>
-
             <div class="contact-info">
-                <h3>Información de Contacto</h3>
-                <p>Estamos aquí para ayudarte en tu camino.</p>
-
-                <div class="info-item">
-                    <div class="info-icon">
-                        <span class="material-icons">location_on</span>
-                    </div>
-                    <div>
-                        <h4>Clínica Central</h4>
-                        <p>Av. de la Medicina Deportiva 123,<br>
-                        Planta 4, Consulta 12<br>
-                        Ibarra, Imbabura, Ecuador</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">
-                        <span class="material-icons">call</span>
-                    </div>
-                    <div>
-                        <h4>Teléfono</h4>
-                        <p>+593 999 999 999</p>
-                        <a href="tel:+593999999999">Llamar ahora</a>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">
-                        <span class="material-icons">email</span>
-                    </div>
-                    <div>
-                        <h4>Correo Electrónico</h4>
-                        <p>citas@drespecialista.com</p>
-                        <a href="mailto:citas@drespecialista.com">Enviar correo</a>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">
-                        <span class="material-icons">schedule</span>
-                    </div>
-                    <div>
-                        <h4>Horario de Atención</h4>
-                        <p>Lun - Vie: 09:00 - 20:00<br>
-                        Sáb: 10:00 - 14:00</p>
-                    </div>
-                </div>
-
-                <div class="map-placeholder" onclick="window.open('https://maps.google.com', '_blank')">
-                    <span class="material-icons" style="font-size: 56px; opacity: 0.4;">map</span>
-                </div>
+                <h3>Información</h3>
+                <div class="info-item"><h4>Ubicación</h4><p>Av. Medicina Deportiva 123</p></div>
+                <div class="info-item"><h4>Teléfono</h4><p>+593 999 999 999</p></div>
+                <div class="info-item"><h4>Email</h4><p>citas@drespecialista.com</p></div>
             </div>
         </div>
     </section>
 
-    <div class="insurance">
-        <div class="insurance-item">
-            <span class="material-icons">verified_user</span>
-            <span>Adeslas</span>
-        </div>
-        <div class="insurance-item">
-            <span class="material-icons">health_and_safety</span>
-            <span>Sanitas</span>
-        </div>
-        <div class="insurance-item">
-            <span class="material-icons">shield</span>
-            <span>Mapfre</span>
-        </div>
-        <div class="insurance-item">
-            <span class="material-icons">local_hospital</span>
-            <span>DKV Seguros</span>
-        </div>
-    </div>
-
     <footer>
         <div class="footer-content">
-            <div class="footer-about">
-                <h3>
-                    <span class="material-icons">favorite</span>
-                    Dr. Especialista
-                </h3>
-                <p>Medicina basada en evidencia para deportistas de todos los niveles. Optimiza tu biología, maximiza tus resultados.</p>
-                <div class="social-links">
-                    <a href="https://facebook.com" target="_blank" class="social-link">
-                        <span class="material-icons">thumb_up</span>
-                    </a>
-                    <a href="https://instagram.com" target="_blank" class="social-link">
-                        <span class="material-icons">photo_camera</span>
-                    </a>
-                    <a href="https://youtube.com" target="_blank" class="social-link">
-                        <span class="material-icons">play_arrow</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <h4>Explora</h4>
-                <ul class="footer-links">
-                    <li><a href="#inicio" onclick="scrollToSection('inicio')">Inicio</a></li>
-                    <li><a href="#servicios" onclick="scrollToSection('servicios')">Servicios</a></li>
-                    <li><a href="#blog" onclick="scrollToSection('blog')">Blog</a></li>
-                    <li><a href="#contacto" onclick="scrollToSection('contacto')">Testimonios</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>Legal</h4>
-                <ul class="footer-links">
-                    <li><a href="#" onclick="alert('Política de Privacidad próximamente')">Privacidad</a></li>
-                    <li><a href="#" onclick="alert('Términos próximamente')">Términos y Condiciones</a></li>
-                    <li><a href="#" onclick="alert('Cookies próximamente')">Política de Cookies</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>Contacto</h4>
-                <ul class="footer-links">
-                    <li><a href="mailto:info@drespecialista.com">info@drespecialista.com</a></li>
-                    <li><a href="tel:+593999999999">+593 999 999 999</a></li>
-                    <li>Av. Medicina Deportiva 123<br>Ibarra, Imbabura, Ecuador</li>
-                </ul>
-            </div>
+            <div class="footer-about"><h3>Dr. Especialista</h3><p>Medicina basada en evidencia.</p></div>
+            <div class="footer-section"><h4>Explora</h4><ul class="footer-links"><li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Servicios</a></li></ul></div>
+            <div class="footer-section"><h4>Legal</h4><ul class="footer-links"><li><a href="#">Privacidad</a></li><li><a href="#">Términos</a></li></ul></div>
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 Dr. Especialista. Todos los derechos reservados. Diseñado con ❤️ para tu salud.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2025 Dr. Especialista.</p></div>
     </footer>
 
     <script>
-        // --- CONFIGURACIÓN DE GITHUB ---
         const GITHUB_USER = "alexwrlo-dot"; 
         const GITHUB_REPO = "medico-homeopata-alex";
         const BLOG_FOLDER = "blog";
-
-        // Imágenes de relleno para el blog (Unsplash)
         const blogImages = [
-            'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80', // Nutrición
-            'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=500&q=80', // Fitness
-            'https://images.unsplash.com/photo-1576091160550-2187d6b36706?auto=format&fit=crop&w=500&q=80', // Médico
-            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80'  // Entrenamiento
+            'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80',
+            'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=500&q=80',
+            'https://images.unsplash.com/photo-1576091160550-2187d6b36706?auto=format&fit=crop&w=500&q=80',
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80'
         ];
 
-        // Loading Screen
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('loading').classList.add('hide');
-            }, 1000);
-        });
+        window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loading').classList.add('hide'); }, 1000); });
+        function scrollToSection(sectionId) { event.preventDefault(); const section = document.getElementById(sectionId); if (section) { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+        const scrollTopBtn = document.getElementById('scrollTop'); window.addEventListener('scroll', function() { if (window.pageYOffset > 300) { scrollTopBtn.classList.add('show'); } else { scrollTopBtn.classList.remove('show'); } }); scrollTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-        // Smooth Scroll
-        function scrollToSection(sectionId) {
-            event.preventDefault();
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach(link => link.classList.remove('active'));
-            const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
-            if (activeLink) { activeLink.classList.add('active'); }
-        }
-
-        // Scroll Top
-        const scrollTopBtn = document.getElementById('scrollTop');
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 300) { scrollTopBtn.classList.add('show'); } 
-            else { scrollTopBtn.classList.remove('show'); }
-        });
-        scrollTopBtn.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Newsletter
-        function submitNewsletter(event) {
-            event.preventDefault();
-            const email = document.getElementById('newsletterEmail').value;
-            alert(`¡Gracias! Recibirás noticias en: ${email}`);
-            document.getElementById('newsletterEmail').value = '';
-        }
-
-        // --- BLOG DINÁMICO ---
+        // Blog Logic
         let loadedPosts = [];
-
         async function loadBlog() {
             const list = document.getElementById('blog-list');
             try {
                 const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${BLOG_FOLDER}`);
                 const files = await res.json();
                 const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-                if(mdFiles.length === 0) {
-                    list.innerHTML = '<div class="blog-card" style="padding:40px; text-align:center; grid-column:1/-1; cursor:default;"><p style="color:white;">Próximamente.</p></div>';
-                    return;
-                }
-
-                list.innerHTML = "";
-                loadedPosts = [];
-
+                if(mdFiles.length === 0) { list.innerHTML = '<div class="blog-card" style="padding:40px; text-align:center; grid-column:1/-1; cursor:default;"><p style="color:white;">Próximamente.</p></div>'; return; }
+                list.innerHTML = ""; loadedPosts = [];
                 for(let i=0; i<mdFiles.length; i++) {
                     const f = mdFiles[i];
                     const rawText = await (await fetch(f.download_url)).text();
-                    
                     const parts = rawText.split('---');
                     let title = f.name.replace('.md','').replace(/-/g,' ');
                     let body = rawText;
-                    if(parts.length >= 3) {
-                        const m = parts[1].match(/title:\s*(.*)/);
-                        if(m) title = m[1].replace(/["']/g,"").trim();
-                        body = parts.slice(2).join('---');
-                    }
+                    if(parts.length >= 3) { const m = parts[1].match(/title:\s*(.*)/); if(m) title = m[1].replace(/["']/g,"").trim(); body = parts.slice(2).join('---'); }
                     loadedPosts.push({title, body});
-
-                    // Seleccionar imagen aleatoria para la tarjeta
                     const randomImg = blogImages[i % blogImages.length];
-
-                    const card = document.createElement('div');
-                    card.className = "blog-card";
-                    card.onclick = () => openModal(i);
-                    card.innerHTML = `
-                        <div class="blog-image" style="background-image: url('${randomImg}');">
-                            <div class="blog-badge">Salud</div>
-                        </div>
-                        <div class="blog-content">
-                            <div class="blog-meta">
-                                <span>📅 Reciente</span>
-                                <span>⏱️ 5 min</span>
-                            </div>
-                            <h3>${title}</h3>
-                            <div style="color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6; height: 60px; overflow: hidden;">
-                                ${marked.parse(body).replace(/<[^>]*>?/gm, '').substring(0, 80)}...
-                            </div>
-                            <div class="blog-author">
-                                <div class="author-avatar">DR</div>
-                                <div><strong>Dr. Especialista</strong></div>
-                                <span class="material-icons" style="margin-left: auto; color: #06b6d4;">arrow_forward</span>
-                            </div>
-                        </div>
-                    `;
+                    const card = document.createElement('div'); card.className = "blog-card"; card.onclick = () => openModal(i);
+                    card.innerHTML = `<div class="blog-image" style="background-image: url('${randomImg}');"><div class="blog-badge">Salud</div></div><div class="blog-content"><div class="blog-meta"><span>📅 Reciente</span><span>⏱️ 5 min</span></div><h3>${title}</h3><div style="color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6; height: 60px; overflow: hidden;">${marked.parse(body).replace(/<[^>]*>?/gm, '').substring(0, 80)}...</div><div class="blog-author"><div class="author-avatar">DR</div><div><strong>Dr. Especialista</strong></div><span class="material-icons" style="margin-left: auto; color: #06b6d4;">arrow_forward</span></div></div>`;
                     list.appendChild(card);
                 }
-            } catch (e) {
-                console.error(e);
-                list.innerHTML = '<div class="blog-card" style="padding:40px; text-align:center; grid-column:1/-1;"><p style="color:white;">Error cargando blog.</p></div>';
-            }
+            } catch (e) { console.error(e); list.innerHTML = '<div class="blog-card" style="padding:40px; text-align:center; grid-column:1/-1;"><p style="color:white;">Error cargando blog.</p></div>'; }
         }
 
-        // --- MODAL ---
-        const modal = document.getElementById('article-modal');
-        const modalBody = document.getElementById('modal-body');
-
-        function openModal(index) {
-            const post = loadedPosts[index];
-            if(!post) return;
-            modalBody.innerHTML = `<h1>${post.title}</h1>` + marked.parse(post.content);
+        // Modal Logic (Handles BOTH Blog and Diplomas)
+        const modal = document.getElementById('article-modal'); const modalBody = document.getElementById('modal-body');
+        function openModal(index) { const post = loadedPosts[index]; if(!post) return; modalBody.innerHTML = `<h1>${post.title}</h1>` + marked.parse(post.content); modal.classList.add('show'); document.body.style.overflow = 'hidden'; }
+        
+        // Función para abrir Imagen de Diploma
+        function openImage(src, alt) {
+            modalBody.innerHTML = `
+                <img src="${src}" style="width:100%; height:auto; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+                <h3 style="text-align:center; color:var(--primary-dark); margin-top:20px; font-size:1.5rem;">${alt}</h3>
+            `;
             modal.classList.add('show');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() {
-            modal.classList.remove('show');
-            document.body.style.overflow = 'auto';
-        }
+        function closeModal() { modal.classList.remove('show'); document.body.style.overflow = 'auto'; }
+        modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
 
-        modal.addEventListener('click', (e) => {
-            if(e.target === modal) closeModal();
-        });
-
-        // --- FORMSPREE ---
         const contactForm = document.getElementById("contactForm");
         contactForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = contactForm.querySelector('button[type="submit"]');
-            const status = document.getElementById("form-status");
-            const originalText = btn.innerHTML;
-
-            btn.innerHTML = 'Enviando... <span class="spinner" style="width:20px; height:20px; border-width:2px; display:inline-block; vertical-align:middle;"></span>';
-            btn.disabled = true;
-
-            try {
-                const res = await fetch(e.target.action, {
-                    method: 'POST',
-                    body: new FormData(e.target),
-                    headers: { 'Accept': 'application/json' }
-                });
-                
-                if (res.ok) {
-                    status.innerHTML = "¡Mensaje enviado con éxito! Te responderemos pronto.";
-                    status.style.display = "block";
-                    status.style.background = "#dcfce7"; 
-                    status.style.color = "#166534";
-                    contactForm.reset();
-                } else {
-                    throw new Error();
-                }
-            } catch (error) {
-                status.innerHTML = "Hubo un error al enviar. Por favor, intenta de nuevo.";
-                status.style.display = "block";
-                status.style.background = "#fee2e2"; 
-                status.style.color = "#991b1b";
-            } finally {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }
+            e.preventDefault(); const btn = contactForm.querySelector('button[type="submit"]'); const status = document.getElementById("form-status"); const originalText = btn.innerHTML;
+            btn.innerHTML = 'Enviando...'; btn.disabled = true;
+            try { const res = await fetch(e.target.action, { method: 'POST', body: new FormData(e.target), headers: { 'Accept': 'application/json' } });
+                if (res.ok) { status.innerHTML = "¡Mensaje enviado con éxito!"; status.style.display = "block"; status.style.background = "#dcfce7"; status.style.color = "#166534"; contactForm.reset(); } 
+                else { throw new Error(); }
+            } catch (error) { status.innerHTML = "Error al enviar."; status.style.display = "block"; status.style.background = "#fee2e2"; status.style.color = "#991b1b"; } 
+            finally { btn.innerHTML = originalText; btn.disabled = false; }
         });
 
-        // Intersection Observer
-        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.service-card, .stat-item, .testimonial-card');
-            cards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(card);
-            });
-            loadBlog();
-        });
-
-        window.addEventListener('scroll', function() {
-            const sections = document.querySelectorAll('section[id]');
-            const scrollY = window.pageYOffset;
-            sections.forEach(section => {
-                const sectionHeight = section.offsetHeight;
-                const sectionTop = section.offsetTop - 100;
-                const sectionId = section.getAttribute('id');
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    document.querySelectorAll('.nav-links a').forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${sectionId}`) { link.classList.add('active'); }
-                    });
-                }
-            });
-        });
+        document.addEventListener('DOMContentLoaded', function() { loadBlog(); });
     </script>
 </body>
 </html>
