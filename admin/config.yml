@@ -1,16 +1,18 @@
 backend:
   name: github
-  repo: "TU_USUARIO/TU_NUEVO_REPO" # <--- IMPORTANTE CAMBIAR
+  repo: "alexwrlo-dot/DEPORTOLOGIA" # Tu usuario y repositorio
   branch: main
-media_folder: "images/uploads"
+
+media_folder: "images/uploads" # Donde se guardarán las fotos de los posts
 public_folder: "/images/uploads"
-site_url: "https://tu-nueva-web.pages.dev"
+
 collections:
   - name: "blog"
-    label: "Artículos"
-    folder: "blog"
+    label: "Artículos del Blog"
+    folder: "blog" # Carpeta donde se guardan los archivos .md
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {label: "Título", name: "title", widget: "string"}
-      - {label: "Cuerpo", name: "body", widget: "markdown"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Cuerpo del Artículo", name: "body", widget: "markdown"}
