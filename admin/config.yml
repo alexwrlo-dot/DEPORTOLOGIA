@@ -1,1 +1,16 @@
-
+backend:
+  name: github
+  repo: "TU_USUARIO/TU_NUEVO_REPO" # <--- IMPORTANTE CAMBIAR
+  branch: main
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+site_url: "https://tu-nueva-web.pages.dev"
+collections:
+  - name: "blog"
+    label: "Artículos"
+    folder: "blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Cuerpo", name: "body", widget: "markdown"}
