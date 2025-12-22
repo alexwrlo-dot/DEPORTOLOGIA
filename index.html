@@ -24,14 +24,20 @@
             --glass-border: rgba(255, 255, 255, 0.2);
         }
         html { scroll-behavior: smooth; }
-        body {
+        html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             line-height: 1.6;
             color: var(--text-dark);
             background: #f8f9fa;
             overflow-x: hidden;
         }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .container {
+        max-width: 100%;
+        overflow-x: hidden; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         .glass {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(20px);
@@ -1096,7 +1102,11 @@
             .stats { margin: -40px auto 60px; }
             .stat-item h3 { font-size: 2.8rem; }
         }
-    </style>
+    img {
+        max-width: 100%;
+        height: auto;
+      }
+      </style>
 </head>
 <body>
     <div class="loading" id="loading">
